@@ -60,6 +60,12 @@ def test_overlap_in_same_room(rooms):
     assert OVERLAP in validate_booking(booking(), rooms[0], existing)
 
 
+def test_back_to_back_bookings_are_allowed(rooms):
+    """R3: a booking may start exactly when the previous one ends."""
+    existing = [booking(id="old", student="s2", start="10:00", end="11:00")]
+    assert validate_booking(booking(start="11:00", end="12:00"), rooms[0], existing) == []
+
+
 def test_same_time_other_room_is_fine(rooms):
     existing = [booking(id="old", room="R201", student="s2")]
     assert validate_booking(booking(), rooms[0], existing) == []
